@@ -48,12 +48,11 @@ export const getTasaPorMoneda = async (req, res, next) => {
   }
 };
 
-//Responder cuando buscan por rango de fechas o moneda
-
-// GET /api/tasas/historico?moneda=USD&desde=2026-01-01&hasta=2026-12-31
+// Responder cuando buscan por rango de fechas o moneda
+// GET /api/tasas/historico/:moneda/:desde/:hasta - Devuelve el histórico de tasas en un rango de fechas
 export const getHistoricoTasas = async (req, res, next) => {
   try {
-    const { moneda, desde, hasta } = req.query;
+    const { moneda, desde, hasta } = req.params;
     const historico = await tasasService.obtenerHistoricoTasas({
       moneda,
       desde,
@@ -62,25 +61,7 @@ export const getHistoricoTasas = async (req, res, next) => {
 
     res.status(200).json({
       ok: true,
-      total: historico.length,
       data: historico,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-//Guardar una tasa nueva
-
-// POST /api/tasas - Registra manualmente una nueva tasa en el histórico
-export const crearTasa = async (req, res, next) => {
-  try {
-    const nuevaTasa = await tasasService.registrarTasa(req.body);
-
-    res.status(201).json({
-      ok: true,
-      mensaje: "Tasa registrada correctamente.",
-      data: nuevaTasa,
     });
   } catch (error) {
     next(error);
